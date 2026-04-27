@@ -1,0 +1,49 @@
+#include <iostream>
+using namespace std;
+
+int linearSearch(int array[], int size, int search_num)
+{
+    for (int i = 0; i < size; i++)
+    {
+        if (array[i] == search_num)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main()
+{
+    const int array_size = 25;
+    int array[array_size];
+
+    array[0] = 1;
+    for (int i = 1; i < array_size; i++)
+    {
+        array[i] = array[i - 1] * 2;
+    }
+    cout << "Array:" << endl;
+    for (int i = 0; i < array_size; i++)
+    {
+        cout << array[i] << " ";
+    }
+    cout << endl;
+
+    int search_num;
+    cout << "Enter number: ";
+    cin >> search_num;
+
+    int index = linearSearch(array, array_size, search_num);
+
+    if (index != -1)
+    {
+        cout << "Found at index: " << index << endl;
+    }
+    else
+    {
+        cout << "Not found" << endl;
+    }
+
+    return 0;
+}
